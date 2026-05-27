@@ -1,0 +1,35 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8fafc;
+}
+
+main {
+    flex: 1;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.navbar-brand {
+    letter-spacing: 0.3px;
+}
+
+footer {
+    font-size: 0.9rem;
+}
+
+.icono-card {
+    font-size: 2rem;
+    color: #0d6efd;
+}
+
+.btn {
+    border-radius: 8px;
+}
+
+code {
+    font-size: 0.85rem;
+}

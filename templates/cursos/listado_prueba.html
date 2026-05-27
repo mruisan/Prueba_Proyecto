@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Cursos de prueba - Gestión de Cursos{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">Cursos guardados en MongoDB</h1>
+        <p class="text-muted mb-0">
+            Listado provisional para comprobar que Flask lee datos desde la colección cursos.
+        </p>
+    </div>
+
+    <a href="{{ url_for('crear_curso_prueba') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Crear curso de prueba
+    </a>
+</div>
+
+{% if cursos %}
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID MongoDB</th>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Tipo</th>
+                    <th>Departamento</th>
+                    <th>Fechas</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for curso in cursos %}
+                <tr>
+                    <td><code>{{ curso._id }}</code></td>
+                    <td>{{ curso.codigo }}</td>
+                    <td>{{ curso.nombre }}</td>
+                    <td>{{ curso.tipo }}</td>
+                    <td>{{ curso.departamento }}</td>
+                    <td>{{ curso.fecha_inicio }} - {{ curso.fecha_fin }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% else %}
+
+    <div class="alert alert-info">
+        No hay cursos guardados en MongoDB. Pulsa en <strong>Crear curso de prueba</strong>.
+    </div>
+
+{% endif %}
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary">
+    <i class="bi bi-arrow-left"></i> Volver al inicio
+</a>
+
+{% endblock %}

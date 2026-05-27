@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Gestión de Cursos{% endblock %}
+
+{% block content %}
+
+<section class="p-4 p-md-5 mb-4 bg-light rounded-3 border shadow-sm">
+    <div class="container-fluid py-3">
+        <h1 class="display-6 fw-bold">Gestión de Cursos</h1>
+        <p class="col-md-10 fs-5">
+            Aplicación web desarrollada con Flask y MongoDB para gestionar usuarios,
+            cursos, alumnos y matrículas.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ url_for('cursos') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-journal-bookmark"></i> Ir a cursos
+            </a>
+
+            <a href="{{ url_for('probar_flash') }}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-chat-left-text"></i> Probar mensaje flash
+            </a>
+
+            <a href="{{ url_for('comprobar_mongodb') }}" class="btn btn-success btn-lg">
+                <i class="bi bi-database-check"></i> Comprobar MongoDB
+            </a>
+
+            <a href="{{ url_for('crear_curso_prueba') }}" class="btn btn-outline-success btn-lg">
+                <i class="bi bi-plus-circle"></i> Crear curso de prueba
+            </a>
+
+            <a href="{{ url_for('listar_cursos_prueba') }}" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-list-ul"></i> Listar cursos de prueba
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="icono-card mb-3">
+                    <i class="bi bi-person-gear"></i>
+                </div>
+                <h5 class="card-title">Usuarios</h5>
+                <p class="card-text">
+                    Gestión de usuarios y roles de acceso a la aplicación.
+                </p>
+                <a href="{{ url_for('usuarios') }}" class="btn btn-sm btn-outline-primary">
+                    Ver usuarios
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="icono-card mb-3">
+                    <i class="bi bi-journal-bookmark"></i>
+                </div>
+                <h5 class="card-title">Cursos</h5>
+                <p class="card-text">
+                    Alta, edición, consulta y eliminación de cursos.
+                </p>
+                <a href="{{ url_for('cursos') }}" class="btn btn-sm btn-outline-primary">
+                    Ver cursos
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="icono-card mb-3">
+                    <i class="bi bi-people"></i>
+                </div>
+                <h5 class="card-title">Alumnos</h5>
+                <p class="card-text">
+                    Gestión de alumnos registrados en el sistema.
+                </p>
+                <a href="{{ url_for('alumnos') }}" class="btn btn-sm btn-outline-primary">
+                    Ver alumnos
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="icono-card mb-3">
+                    <i class="bi bi-card-checklist"></i>
+                </div>
+                <h5 class="card-title">Matrículas</h5>
+                <p class="card-text">
+                    Relación entre alumnos y cursos disponibles.
+                </p>
+                <a href="{{ url_for('matriculas') }}" class="btn btn-sm btn-outline-primary">
+                    Ver matrículas
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-4">
+    <h2 class="h4">Prueba de mensajes flash</h2>
+    <p class="text-muted">
+        Estos botones permiten comprobar los distintos tipos de mensajes que puede mostrar la aplicación.
+    </p>
+
+    <a href="{{ url_for('flash_success') }}" class="btn btn-success btn-sm">Success</a>
+    <a href="{{ url_for('flash_error') }}" class="btn btn-danger btn-sm">Danger</a>
+    <a href="{{ url_for('flash_warning') }}" class="btn btn-warning btn-sm">Warning</a>
+</div>
+
+{% endblock %}
